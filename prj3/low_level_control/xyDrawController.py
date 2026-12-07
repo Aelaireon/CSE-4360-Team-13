@@ -9,7 +9,7 @@ from pybricks.tools import StopWatch, wait
 from low_level_control.pid import PID
 
 class XYDrawController:
-    def __init__(self, x=0.0, y=0.0, drawZ=0.0, xMotor=Port.D, yMotor=Port.A, drawMotor=Port.C, xyMotorMaxDC=25.0, xMax=15.0, yMax=10.0, xyMotorKickDC=20.0, xyMotorRampRate=100.0, xyMotorRampDownRate=60.0, xyMotorKickFadeDistance=0.1, xyMaxSpeed=10.0, xyAcceleration=10.0):
+    def __init__(self, x=0.0, y=0.0, drawZ=0.0, xMotor=Port.D, yMotor=Port.A, drawMotor=Port.C, xyMotorMaxDC=26.0, xMax=15.0, yMax=10.0, xyMotorKickDC=20.0, xyMotorRampRate=100.0, xyMotorRampDownRate=60.0, xyMotorKickFadeDistance=0.1, xyMaxSpeed=10.0, xyAcceleration=10.0):
         if xyMaxSpeed <= 0 or xyAcceleration <= 0:
             raise ValueError("xyMaxSpeed and xyAcceleration must be positive")
         self.x = x
@@ -35,15 +35,15 @@ class XYDrawController:
         self.wheelCircumference = wheelDiameter * math.pi # cm
         self.debugOdometry = False
         self.odometryThread = threading.Thread(target=self._odometryLoop)
-        self.drawZLiftTo = 20 # degrees
+        self.drawZLiftTo = 25 # degrees
         self.drawZDownTo = -1 # degrees
         self.vx = 0.0 # cm/s
         self.vy = 0.0 # cm/s
         # Control parameters
         self.running = False
         self.xPID = PID(kP=20.0, kI=0.0, kD=0.0, outputRange=[-xyMotorMaxDC, xyMotorMaxDC], accumLimit=1000.0, accumUnder=3.0, resetIntegralOnSignChange=True) # cm
-        self.yPID = PID(kP=30.0, kI=0.0, kD=0.0, outputRange=[-xyMotorMaxDC, xyMotorMaxDC], accumLimit=1000.0, accumUnder=3.0, resetIntegralOnSignChange=True) # cm
-        self.drawPID = PID(kP=4.0, kI=0.0, kD=1.0, outputRange=[-40, 100], accumLimit=1000.0, accumUnder=1.0, resetIntegralOnSignChange=True) # cm
+        self.yPID = PID(kP=20.0, kI=0.5, kD=0.0, outputRange=[-xyMotorMaxDC, xyMotorMaxDC], accumLimit=1000.0, accumUnder=4.0, resetIntegralOnSignChange=True) # cm
+        self.drawPID = PID(kP=5.0, kI=0.0, kD=1.0, outputRange=[-40, 100], accumLimit=1000.0, accumUnder=1.0, resetIntegralOnSignChange=True) # cm
         
         self.prevTime = -0.0001
         
