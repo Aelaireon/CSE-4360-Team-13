@@ -9,7 +9,7 @@ from pybricks.tools import StopWatch, wait
 from low_level_control.pid import PID
 
 class XYDrawController:
-    def __init__(self, x=0.0, y=0.0, drawZ=0.0, xMotor=Port.D, yMotor=Port.A, drawMotor=Port.C, xyMotorMaxDC=12.0, xMax=15.0, yMax=10.0, xyMotorKickDC=16.0, xyMotorRampRate=30.0, xyMotorRampDownRate=120.0, xyMotorKickFadeDistance=1.0):
+    def __init__(self, x=0.0, y=0.0, drawZ=0.0, xMotor=Port.D, yMotor=Port.A, drawMotor=Port.C, xyMotorMaxDC=12.0, xMax=15.0, yMax=10.0, xyMotorKickDC=16.0, xyMotorRampRate=30.0, xyMotorRampDownRate=120.0, xyMotorKickFadeDistance=0.5):
         self.x = x
         self.y = y
         self.drawZ = drawZ
