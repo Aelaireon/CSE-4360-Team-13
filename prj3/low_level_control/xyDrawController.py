@@ -33,7 +33,7 @@ class XYDrawController:
         # Odometry parameters
         # wheelDiameter = 3.570 # cm
         self.wheelCircumferenceX = 3.572 * math.pi # cm; diameter*pi
-        self.wheelCircumferenceY = 3.561 * math.pi # cm; diameter*pi
+        self.wheelCircumferenceY = 3.563 * math.pi # cm; diameter*pi
         self.debugOdometry = False
         self.odometryThread = threading.Thread(target=self._odometryLoop)
         self.drawZLiftTo = 25 # degrees
@@ -51,7 +51,7 @@ class XYDrawController:
     def setDrawZ(self, targetZ, debug=False):
         while abs((targetZ) - self.drawZ) > 5:
             self.stopXY()
-            wait(10)
+            wait(5)
             currentTime = self.timer.time()
             dt = currentTime - self.prevTime
             self.prevTime = currentTime
@@ -59,7 +59,6 @@ class XYDrawController:
             if debug: 
                 print("Draw PID Output: ", outputZ)
                 print("Draw Motor Angle: ", self.drawZ, "Target Draw Z: ", targetZ)
-                # wait(50)
             self.drawMotor.dc(outputZ + 10 if outputZ > 0 else outputZ)
     
     def goto(self, targetX, targetY, draw=False, gotoNext=0.1, debug=False):
@@ -96,14 +95,8 @@ class XYDrawController:
             if remainingDistance <= brakingDistance:
                 profileSpeed = max(0.0, profileSpeed - self.xyAcceleration * dtSeconds)
             else:
-                profileSpeed = min(
-                    self.xyMaxSpeed,
-                    profileSpeed + self.xyAcceleration * dtSeconds
-                )
-            profileDistance = min(
-                pathLength,
-                profileDistance + profileSpeed * dtSeconds
-            )
+                profileSpeed = min(self.xyMaxSpeed,profileSpeed + self.xyAcceleration * dtSeconds)
+            profileDistance = min(pathLength, profileDistance + profileSpeed * dtSeconds)
             if profileDistance >= pathLength:
                 profileSpeed = 0.0
 
@@ -136,7 +129,6 @@ class XYDrawController:
                 print("PID Output: (", outputX, ", ", outputY, ")")
                 print("Time delta: ", dt)
                 print("Draw PID Output: ", outputZ, "\n")
-                # wait(50)
 
             self.xMotorDC = self._rampDC(self.xMotorDC, outputX, dt)
             self.yMotorDC = self._rampDC(self.yMotorDC, outputY, dt)
@@ -144,7 +136,6 @@ class XYDrawController:
             self.yMotorDC = max(-self.xyMotorMaxDC, min(self.xyMotorMaxDC, self.yMotorDC))
             if debug:
                 print("XY Motor DC: (", self.xMotorDC, ", ", self.yMotorDC, ")")
-                # wait(50)
             self.drawMotor.dc(outputZ)
             self.xMotor.dc(self.xMotorDC)
             self.yMotor.dc(self.yMotorDC)
