@@ -15,12 +15,23 @@ def main():
         xyDrawController.startOdometry(debugOdometry=False)
         while True:
             # Example usage: Move to (5, 5)
+            
             xyDrawController.goto(15.0, 10.0, draw=True, gotoNext=0.1, debug=True)
             xyDrawController.goto(0.0, 0.0, draw=False, gotoNext=0.1, debug=True)
             xyDrawController.goto(15.0, 0.0, draw=True, gotoNext=0.1, debug=True)
             xyDrawController.goto(0.0, 0.0, draw=False, gotoNext=0.1, debug=True)
             xyDrawController.goto(0.0, 10.0, draw=True, gotoNext=0.1, debug=True)
             xyDrawController.goto(0.0, 0.0, draw=False, gotoNext=0.1, debug=True)
+            """
+            # hexagon
+            xyDrawController.goto(12.5, 5.0, draw=False, gotoNext=0.1, debug=True)
+            xyDrawController.goto(10.0, 9.33, draw=True, gotoNext=0.1, debug=True)
+            xyDrawController.goto(5.0, 9.33, draw=True, gotoNext=0.1, debug=True)
+            xyDrawController.goto(2.5, 5.0, draw=True, gotoNext=0.1, debug=True)
+            xyDrawController.goto(5.0, 0.67, draw=True, gotoNext=0.1, debug=True)
+            xyDrawController.goto(10.0, 0.67, draw=True, gotoNext=0.1, debug=True)
+            """
+            
             pass
             # break
     except KeyboardInterrupt:
