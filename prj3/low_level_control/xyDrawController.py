@@ -9,7 +9,7 @@ from pybricks.tools import StopWatch, wait
 from low_level_control.pid import PID
 
 class XYDrawController:
-    def __init__(self, x=0.0, y=0.0, drawZ=0.0, xMotor=Port.D, yMotor=Port.A, drawMotor=Port.C, xyMotorMaxDC=26.0, xMax=15.0, yMax=10.0, xyMotorKickDC=20.0, xyMotorRampRate=100.0, xyMotorRampDownRate=60.0, xyMotorKickFadeDistance=0.1, xyMaxSpeed=10.0, xyAcceleration=10.0):
+    def __init__(self, x=0.0, y=0.0, drawZ=0.0, xMotor=Port.D, yMotor=Port.A, drawMotor=Port.C, xyMotorMaxDC=27.0, xMax=15.0, yMax=10.0, xyMotorKickDC=20.0, xyMotorRampRate=100.0, xyMotorRampDownRate=60.0, xyMotorKickFadeDistance=0.1, xyMaxSpeed=10.0, xyAcceleration=10.0):
         if xyMaxSpeed <= 0 or xyAcceleration <= 0:
             raise ValueError("xyMaxSpeed and xyAcceleration must be positive")
         self.x = x
@@ -31,8 +31,9 @@ class XYDrawController:
         self.yMotorDC = 0.0
         
         # Odometry parameters
-        wheelDiameter = 3.569 # cm
-        self.wheelCircumference = wheelDiameter * math.pi # cm
+        # wheelDiameter = 3.570 # cm
+        self.wheelCircumferenceX = 3.572 * math.pi # cm; diameter*pi
+        self.wheelCircumferenceY = 3.561 * math.pi # cm; diameter*pi
         self.debugOdometry = False
         self.odometryThread = threading.Thread(target=self._odometryLoop)
         self.drawZLiftTo = 25 # degrees
@@ -58,6 +59,7 @@ class XYDrawController:
             if debug: 
                 print("Draw PID Output: ", outputZ)
                 print("Draw Motor Angle: ", self.drawZ, "Target Draw Z: ", targetZ)
+                # wait(50)
             self.drawMotor.dc(outputZ + 10 if outputZ > 0 else outputZ)
     
     def goto(self, targetX, targetY, draw=False, gotoNext=0.1, debug=False):
@@ -134,6 +136,7 @@ class XYDrawController:
                 print("PID Output: (", outputX, ", ", outputY, ")")
                 print("Time delta: ", dt)
                 print("Draw PID Output: ", outputZ, "\n")
+                # wait(50)
 
             self.xMotorDC = self._rampDC(self.xMotorDC, outputX, dt)
             self.yMotorDC = self._rampDC(self.yMotorDC, outputY, dt)
@@ -141,6 +144,7 @@ class XYDrawController:
             self.yMotorDC = max(-self.xyMotorMaxDC, min(self.xyMotorMaxDC, self.yMotorDC))
             if debug:
                 print("XY Motor DC: (", self.xMotorDC, ", ", self.yMotorDC, ")")
+                # wait(50)
             self.drawMotor.dc(outputZ)
             self.xMotor.dc(self.xMotorDC)
             self.yMotor.dc(self.yMotorDC)
@@ -186,12 +190,12 @@ class XYDrawController:
             wait(10) # yield 10ms so this thread doesnt busy-loop and potentially starve the control loop
         
     def odometryUpdate(self, xMotorRotation, yMotorRotation, drawMotorRotation):
-        self.x = xMotorRotation * (self.wheelCircumference / 360.0) # cm
-        self.y = yMotorRotation * (self.wheelCircumference / 360.0) # cm
+        self.x = xMotorRotation * (self.wheelCircumferenceX / 360.0) # cm
+        self.y = yMotorRotation * (self.wheelCircumferenceY / 360.0) # cm
         self.drawZ = drawMotorRotation
         
-        self.vx = self.xMotor.speed() * (self.wheelCircumference / 360.0) # cm/s
-        self.vy = self.yMotor.speed() * (self.wheelCircumference / 360.0) # cm/s
+        self.vx = self.xMotor.speed() * (self.wheelCircumferenceX / 360.0) # cm/s
+        self.vy = self.yMotor.speed() * (self.wheelCircumferenceY / 360.0) # cm/s
 
 if __name__ == "__main__":
     xyController = XYDrawController()
